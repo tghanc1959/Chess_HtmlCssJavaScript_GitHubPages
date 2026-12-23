@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="A quiet, private chessboard. Play both sides at your own pace.">
+  <title>Quiet Square — Chess</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Quiet Square home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span>quiet<span class="brand-light">square</span></span>
+      </a>
+      <span class="local-note"><span class="online-dot"></span> Just you and the board</span>
+    </header>
+
+    <section class="layout" aria-label="Chess game">
+      <div class="play-area">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">A LITTLE TIME WELL SPENT</p>
+            <h1>Your next move.</h1>
+          </div>
+          <button class="icon-button flip-button" id="flip-board" type="button" aria-label="Flip board" title="Flip board">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3m3 3-3 3M17 17H5l3 3m-3-3 3-3"/></svg>
+          </button>
+        </div>
+
+        <div class="player-strip opponent-strip" id="black-player">
+          <span class="player-piece black-piece" aria-hidden="true">♚</span>
+          <div class="player-copy"><strong>Black</strong><span>Playing at your pace</span></div>
+          <span class="turn-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="board-frame">
+          <div class="coordinates coordinates-left" id="rank-labels" aria-hidden="true"></div>
+          <div class="chessboard" id="chessboard" role="grid" aria-label="Chess board"></div>
+          <div class="coordinates coordinates-bottom" id="file-labels" aria-hidden="true"></div>
+        </div>
+
+        <div class="player-strip bottom-player" id="white-player">
+          <span class="player-piece white-piece" aria-hidden="true">♔</span>
+          <div class="player-copy"><strong>White</strong><span>Playing at your pace</span></div>
+          <span class="turn-indicator" aria-hidden="true"></span>
+        </div>
+        <p class="board-hint" id="board-hint" aria-live="polite">Choose a piece to see its legal moves.</p>
+      </div>
+
+      <aside class="game-panel" aria-label="Game details">
+        <div class="panel-card status-card">
+          <p class="eyebrow">THE GAME</p>
+          <div class="turn-summary">
+            <span class="status-pip" id="status-pip"></span>
+            <div><h2 id="status-title">White to move</h2><p id="status-detail">A new game, whenever you're ready.</p></div>
+          </div>
+          <div class="panel-divider"></div>
+          <div class="game-actions">
+            <button class="action-button" id="undo-move" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg>
+              <span>Undo</span>
+            </button>
+            <button class="action-button" id="new-game" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4-3a7 7 0 0 1 12-3l3 3M4 12l3 3a7 7 0 0 0 12-3"/></svg>
+              <span>New game</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-card moves-card">
+          <div class="moves-heading">
+            <div><p class="eyebrow">THE STORY SO FAR</p><h2>Moves</h2></div>
+            <span class="move-count" id="move-count">0</span>
+          </div>
+          <div class="move-list" id="move-list" aria-live="polite">
+            <p class="empty-moves">Your first move is waiting.</p>
+          </div>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">✦</span> No clock. No opponent. No pressure.</p>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>QUIET SQUARE</span><span>Made for a slower kind of game.</span></footer>
+  </main>
+
+  <dialog class="promotion-dialog" id="promotion-dialog" aria-labelledby="promotion-title">
+    <form method="dialog">
+      <p class="eyebrow">A PAWN REACHES THE END</p>
+      <h2 id="promotion-title">Choose its new role</h2>
+      <div class="promotion-options" id="promotion-options"></div>
+      <button class="cancel-promotion" value="cancel">Not yet</button>
+    </form>
+  </dialog>
+
+  <script src="scripts/chess.js"></script>
+  <script src="scripts/chess-viewmodel.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
